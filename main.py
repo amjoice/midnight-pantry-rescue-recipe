@@ -1,4 +1,4 @@
-import os
+from pathlib import Path
 
 CARD = """MIDNIGHT CHILI-PEANUT NOODLES — 10 min, serves 1
 100g spaghetti/any dried noodles · 1 egg (optional) · 80g frozen peas
@@ -10,6 +10,6 @@ SAUCE (in your bowl): 2 tbsp peanut butter, 1 tbsp soy sauce, 1 tbsp rice vinega
 PRO TIP: Swirl hot pasta water in the empty bowl, tip out, build sauce there — peanut butter melts silky, never clumps; one less pan.
 SWAPS: tahini for peanut butter (+1 tsp sugar); ½ tsp chili flakes in 1 tbsp hot oil for chili crisp."""
 
-os.makedirs("/output", exist_ok=True)
-with open("/output/entry.txt", "w", encoding="utf-8") as f:
-    f.write(CARD)
+output_dir = Path("/output")
+output_dir.mkdir(parents=True, exist_ok=True)
+(output_dir / "entry.txt").write_text(CARD, encoding="utf-8")
